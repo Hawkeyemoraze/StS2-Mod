@@ -76,6 +76,7 @@ internal static class Patches
 		Postfix(typeof(MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory), nameof(MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.CreateForNormalMerchant), [typeof(Player)], typeof(SlotMachineShop), nameof(SlotMachineShop.AddToShop));
 		Postfix(typeof(NMerchantRoom), nameof(NMerchantRoom._Ready), Type.EmptyTypes, typeof(SlotMachineShop), nameof(SlotMachineShop.AddButton));
 		Postfix(typeof(NGame), "CheckShowModdedSaveFilePopup", Type.EmptyTypes, typeof(VersionCheck), nameof(VersionCheck.ShowWarningIfNeeded));
+		Postfix(typeof(NGame), "CheckShowModdedSaveFilePopup", Type.EmptyTypes, typeof(Updating.AutoUpdate), nameof(Updating.AutoUpdate.OnMainMenuReady));
 		Prefix(typeof(LocManager), "SetLanguageInternal", [typeof(string), typeof(Dictionary<string, LocTable>), typeof(bool), typeof(List<LocValidationError>)], typeof(RuntimeLocalization), nameof(RuntimeLocalization.MergeIntoTables));
 		Prefix(typeof(LocManager), "SetLanguageInternal", [typeof(string), typeof(Dictionary<string, LocTable>), typeof(bool), typeof(List<LocValidationError>)], typeof(CharacterRename), nameof(CharacterRename.ApplyToTables));
 

@@ -72,6 +72,7 @@ public static class ModEntry
 		_ = EndlessConfig.SlotsAnimation;
 		Log.Info($"[{ModInfo.Id}] Initialized in {startup.ElapsedMilliseconds} ms.");
 		VersionCheck.LogStatus();
+		Updating.AutoUpdate.Start();
 
 		string? missing = EndlessLoop.MissingMembers() ?? ArchitectFlow.MissingMembers();
 		if (missing != null)

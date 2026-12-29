@@ -82,7 +82,7 @@ launch() {
     LAB_HOME="$OUT\\$role-home"
     HOME="$LAB_HOME" USERPROFILE="$LAB_HOME" APPDATA="$LAB_HOME\\AppData\\Roaming" LOCALAPPDATA="$LAB_HOME\\AppData\\Local" \
       ENDLESS_LAB=1 ENDLESS_LAB_ROLE="$role" ENDLESS_LAB_SCENARIO="${ENDLESS_LAB_SCENARIO:-}" ENDLESS_LAB_FULL_FORGE="${ENDLESS_LAB_FULL_FORGE:-0}" ENDLESS_LAB_FULL_COMBAT="${ENDLESS_LAB_FULL_COMBAT:-0}" \
-      exec "$GAME_BIN" --headless --force-steam=off "$@" --log-file "$OUT/$role.log" > "$OUT/$role.stdout" 2>&1
+      exec env UNLIMITED_GAMEPLAY_NO_UPDATE=1 "$GAME_BIN" --headless --force-steam=off "$@" --log-file "$OUT/$role.log" > "$OUT/$role.stdout" 2>&1
   ) &
 }
 launch host --fastmp=host_standard
