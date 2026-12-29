@@ -3,7 +3,7 @@
 Unlimited Gameplay adds repeatable card upgrades, tailored relic Forge paths, and optional, synchronized endless runs after Act 3.
 
 **Target game version:** Slay the Spire 2 public beta `v0.115.0`  
-**Mod version:** `1.3.7`
+**Mod version:** `1.3.8`
 
 ## Install
 
@@ -182,6 +182,7 @@ Linear scaling multiplies enemy stats by `1 + bonus × loop` (v1.2.0); exponenti
 | `slot_weight_grand_prize` | 0–100, decimals allowed, rounded to 0.1 (0.5) |
 | `slots_animation` | true/false (true), local only |
 | `rename_regent` | true/false (true), local only: the Regent is shown as "the Regard" in English text |
+| `auto_update` | true/false (true), local only: download new releases from GitHub at launch and install them when the game closes |
 | `map_ping_sounds` | true/false (true), local only: random voice line for multiplayer map pings |
 | `unlimited_upgrades`, `max_upgrade_level` | true/false (true), 0–999 (0) |
 | `mastery_enabled` | true/false (true) |
@@ -218,6 +219,12 @@ The highlighted button is whichever preset your current values match exactly; ch
 ## Game version warning
 
 If the game build doesn't match the one this release targets (`v0.115.0`), a warning pops up on the main menu once per launch. The mod still loads, but crashes or multiplayer desyncs become likely until a matching build is used.
+
+## Automatic updates
+
+From version 1.3.8, the mod checks GitHub for a new release each time the game starts. It downloads the update in the background, says so on the main menu, and installs it when you close the game. Players still on 1.3.7 or older need to install this version by hand once.
+
+To turn this off, set `auto_update` to `false` in `config.json`. In multiplayer, everyone still needs the same mod version, so restart the game together after an update.
 
 ## Continue after Act 3
 
@@ -262,6 +269,8 @@ In multiplayer, double-clicking the map point you already voted for pings it for
 
 ## Validation
 
+Version 1.3.8 adds automatic updates and changes no gameplay. In the actual `v0.115.0` game, a test build downloaded an update from a local server, installed it on quit, and loaded it at the next launch. It also recovered from being killed after the download and from having no connection. The results below are from 1.3.7.
+
 Release `1.3.7` is tested in the actual `v0.115.0` game, not only by compiling against its assemblies:
 
 - Ascension 10 loops: in one player and in two-client runs, three climbs across two endless loops enter every act with a working map, the second final boss is back on every Act 3 map, and no exception is logged. The same test on 1.3.6 reproduces the black screen at the first loop's Act 1 -> Act 2 change. Fights are skipped in this test.
@@ -286,5 +295,7 @@ Release `1.3.7` is tested in the actual `v0.115.0` game, not only by compiling a
 ## Source and license
 
 The ZIP includes the mod's C# source and assets under `source/`. The endless-mode foundation is based on Natsuki's `sts2-endless-mode` (`bn4t/sts2-endless-mode`), MIT licensed. See `LICENSE` for attribution.
+
+To publish an update that installed copies pick up, create a GitHub release tagged `vX.Y.Z` with the release zip as its only `.zip` file. The tag must match the version in `src/UnlimitedGameplay.csproj` and `assets/UnlimitedGameplay.json`; otherwise the mod refuses it. Copies in a Steam Workshop folder never update themselves this way.
 
 To rebuild, use .NET SDK 9 and provide the public-beta `sts2.dll`, `GodotSharp.dll`, and `0Harmony.dll` in `source/reference/game/`, then build `source/src/UnlimitedGameplay.csproj`. The PCK is built with the game's Godot runtime using `source/tools/pack_mod.gd`; localization and relic images are under `source/assets/`.

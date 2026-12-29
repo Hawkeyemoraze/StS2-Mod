@@ -3,7 +3,7 @@
     <TargetFramework>net9.0</TargetFramework>
     <AssemblyName>UnlimitedGameplay</AssemblyName>
     <RootNamespace>UnlimitedGameplay</RootNamespace>
-    <Version>1.3.7</Version>
+    <Version>1.3.8</Version>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>

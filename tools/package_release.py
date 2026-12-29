@@ -1,6 +1,7 @@
 """Build a clean release ZIP containing only the mod, documentation, and source."""
 from pathlib import Path
 import hashlib
+import json
 import zipfile
 
 root = Path(__file__).resolve().parents[1]
@@ -11,7 +12,8 @@ for name in required:
     if not path.is_file() or path.stat().st_size == 0:
         raise SystemExit(f"Missing release file: {path}")
 
-output = root / "dist" / "UnlimitedGameplay-v1.3.7.zip"
+version = json.loads((mod_dir / "UnlimitedGameplay.json").read_text(encoding="utf-8"))["version"]
+output = root / "dist" / f"UnlimitedGameplay-v{version}.zip"
 with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
     for name in required:
         archive.write(mod_dir / name, f"UnlimitedGameplay/{name}")

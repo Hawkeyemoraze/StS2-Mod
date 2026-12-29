@@ -329,6 +329,12 @@ internal sealed class EndlessConfig
 
 	public static void SetMapPingSounds(bool on) => Update(c => c.MapPingSoundsConfig = on);
 
+	/// <summary>Download new releases from GitHub and install them on quit. Local only.</summary>
+	[JsonPropertyName("auto_update")]
+	public bool AutoUpdateConfig { get; set; } = true;
+
+	public static bool AutoUpdate => Current.AutoUpdateConfig;
+
 	/// <summary>Shows the Regent as "the Regard". Text only and local; never synchronized.</summary>
 	[JsonPropertyName("rename_regent")]
 	public bool RenameRegentConfig { get; set; } = true;
@@ -474,6 +480,7 @@ internal sealed class EndlessConfig
 						|| !json.Contains("\"elite_hp_percent\"", StringComparison.Ordinal)
 						|| !json.Contains("\"map_ping_sounds\"", StringComparison.Ordinal)
 						|| !json.Contains("\"rename_regent\"", StringComparison.Ordinal)
+						|| !json.Contains("\"auto_update\"", StringComparison.Ordinal)
 						|| !json.Contains("\"casino_enabled\"", StringComparison.Ordinal))
 					{
 						Write(loaded);

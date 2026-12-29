@@ -84,7 +84,7 @@ trap cleanup EXIT INT TERM
     ENDLESS_LAB_START_LOOP="$START_LOOP" ENDLESS_LAB_MAX_LOOPS="$MAX_LOOPS" ENDLESS_LAB_SPEAR="$SPEAR" ENDLESS_LAB_SHIELD="$SHIELD" \
     ENDLESS_LAB_AUTOSLAY_LOG="$OUT/autoslay.log" \
     ENDLESS_LAB_UI="${UI_SIZE:+$OUT\\ui}" ENDLESS_LAB_UI_SIZE="$UI_SIZE" \
-    exec "$GAME_BIN" $( [[ -n "$UI_SIZE" ]] && echo "--windowed --resolution $UI_SIZE" || echo "--headless" ) --force-steam=off --autoslay --log-file "$OUT/game.log" > "$OUT/stdout.log" 2>&1
+    exec env UNLIMITED_GAMEPLAY_NO_UPDATE=1 "$GAME_BIN" $( [[ -n "$UI_SIZE" ]] && echo "--windowed --resolution $UI_SIZE" || echo "--headless" ) --force-steam=off --autoslay --log-file "$OUT/game.log" > "$OUT/stdout.log" 2>&1
 ) &
 pid=$!
 echo "Live-game output: $OUT"
