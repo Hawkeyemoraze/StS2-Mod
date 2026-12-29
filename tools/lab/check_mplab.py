@@ -13,6 +13,7 @@ host_path, client_path = map(Path, sys.argv[1:3])
 logs = {role: path.read_text(encoding="utf-8", errors="replace") for role, path in (("host", host_path), ("client", client_path))}
 FULL_FORGE = os.environ.get("ENDLESS_LAB_FULL_FORGE") == "1"
 FULL_COMBAT = os.environ.get("ENDLESS_LAB_FULL_COMBAT") == "1"
+UI_VALIDATION = bool(os.environ.get("ENDLESS_LAB_UI_SIZE"))
 DIAGNOSTIC_RELICS = [value.strip() for value in os.environ.get("ENDLESS_LAB_FORGE_RELICS", "").split(",") if value.strip()]
 failed = False
 # Must match EndlessConfig.DefaultPingLines; lab configs written by run_mplab.sh have no ping_lines, so they use the defaults.
@@ -34,6 +35,13 @@ for role, text in logs.items():
         fail(f"{role} did not finish")
     if (not FULL_FORGE or FULL_COMBAT) and not re.search(r"PING-VALIDATION .*passed=True", text):
         fail(f"{role} did not validate both combat ping bubbles")
+    if (not FULL_FORGE or FULL_COMBAT) and not re.search(r"SYNERGY-VALIDATION passed=True", text):
+        fail(f"{role} did not validate the two-client Team Synergy exchange")
+    if UI_VALIDATION:
+        if not re.search(r"SYNERGY-UI-CONFIG multiplayerTab=True modes=3 localControlsEnabled=True", text):
+            fail(f"{role} did not validate the Multiplayer settings tab")
+        if len(re.findall(r"SYNERGY-UI-COMBAT (?:expanded|collapsed)=True", text)) != 2:
+            fail(f"{role} did not validate expanded and collapsed combat-panel captures")
     if FULL_FORGE:
         validation_pattern = r"FORGE-VALIDATION directSynchronizedAction=True restSiteUiTested=False mummifiedDirectCombatRule=False fullForgeTrack=True relics=53 levels=91 players=2 persistenceLoops=2 passed=True"
     elif DIAGNOSTIC_RELICS:
@@ -93,6 +101,10 @@ for marker in markers:
     if marker in {"UPGRADED-CARD", "PING-TEXT", "FORGE-SNAPSHOT"}:
         host.sort()
         client.sort()
+    if marker == "FORGE-COMBAT-START":
+        # This assertion is polled while Team Synergy waits for the other peer. Frame counts may differ; states may not.
+        host = list(dict.fromkeys(host))
+        client = list(dict.fromkeys(client))
     if not host or not client:
         fail(f"missing {marker} evidence (host={len(host)}, client={len(client)})")
     elif host != client:
@@ -352,6 +364,42 @@ if len(casino_lines.get("host", [])) != 6 or sorted(casino_lines.get("host", [])
     fail(f"casino results differ between peers or are missing: {casino_lines}")
 else:
     print("CASINO results match: " + " | ".join(casino_lines["host"]))
+
+# Team Synergy: each receiver must get the sender's exact display fingerprint, then retain an Off tombstone
+# when the sender deliberately retransmits an older revision and a packet from an earlier combat.
+if not FULL_FORGE or FULL_COMBAT:
+    local_re = re.compile(r"mode=(TeamCards|FullHand) fingerprint=([0-9A-F]{64}) entries=(\d+)")
+    remote_re = re.compile(r"owner=(\d+) mode=(TeamCards|FullHand) revision=(\d+) fingerprint=([0-9A-F]{64}) entries=(\d+)")
+    synergy = {}
+    for role, text in logs.items():
+        defaults = extract(text, "SYNERGY-DEFAULT")
+        cleared = extract(text, "SYNERGY-CLEARED")
+        if defaults != ["mode=Off remoteCount=0"]:
+            fail(f"{role} did not begin with private, empty Team Synergy state: {defaults}")
+        if cleared != ["remoteCount=0 staleRejected=True oldCombatRejected=True"]:
+            fail(f"{role} did not reject stale/old-combat packets after Off: {cleared}")
+        local_lines, remote_lines = extract(text, "SYNERGY-LOCAL"), extract(text, "SYNERGY-REMOTE")
+        if len(local_lines) != 1 or len(remote_lines) != 1:
+            fail(f"{role} has incomplete Team Synergy exchange evidence")
+            continue
+        local, remote = local_re.fullmatch(local_lines[0]), remote_re.fullmatch(remote_lines[0])
+        if not local or not remote:
+            fail(f"{role} has malformed Team Synergy exchange evidence")
+            continue
+        expected_local = "TeamCards" if role == "host" else "FullHand"
+        expected_remote = "FullHand" if role == "host" else "TeamCards"
+        if local.group(1) != expected_local or remote.group(2) != expected_remote:
+            fail(f"{role} Team Synergy modes differ from the local privacy choices")
+        if int(local.group(3)) <= 0 or int(remote.group(5)) <= 0 or int(remote.group(3)) <= 0:
+            fail(f"{role} Team Synergy exchange has no cards or an invalid revision")
+        synergy[role] = (local, remote)
+    if len(synergy) == 2:
+        for sender, receiver in (("host", "client"), ("client", "host")):
+            sent, received = synergy[sender][0], synergy[receiver][1]
+            if sent.group(1) != received.group(2) or sent.group(2) != received.group(4) or sent.group(3) != received.group(5):
+                fail(f"{sender}'s published Team Synergy fingerprint differs from {receiver}'s received snapshot")
+            else:
+                print(f"MATCH SYNERGY-{sender.upper()} revision={received.group(3)} entries={received.group(5)} fingerprint={received.group(4)}")
 
 if failed:
     print("MULTIPLAYER FAIL")

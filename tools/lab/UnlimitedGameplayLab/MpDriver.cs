@@ -54,6 +54,7 @@ internal static class MpDriver
 	private static bool _mapPingLogged;
 	private static Task? _casinoTask;
 	private static bool _casinoDone;
+	private static Task<bool>? _synergyTask;
 	private static readonly bool FullForge = System.Environment.GetEnvironmentVariable("ENDLESS_LAB_FULL_FORGE") == "1";
 	private static readonly bool FullForgeCombat = System.Environment.GetEnvironmentVariable("ENDLESS_LAB_FULL_COMBAT") == "1";
 	// The focused track carries six relics into combat because it temporarily replaces each combat hand.
@@ -578,6 +579,18 @@ internal static class MpDriver
 				ValidateCombatStart(state);
 				if (_phase == FailurePhase)
 				{
+					break;
+				}
+
+				_synergyTask ??= TeamSynergyMp.Run(state);
+				if (!_synergyTask.IsCompleted)
+				{
+					break;
+				}
+
+				if (!_synergyTask.Result)
+				{
+					Fail("Team Synergy two-client exchange failed");
 					break;
 				}
 

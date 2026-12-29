@@ -150,7 +150,7 @@ Gamble Upgrade and the Slot Machine use sounds that ship with the game, on the g
 
 ## Pre-run settings
 
-The character-select screen has a settings panel with tabs for every feature. The host's (or solo player's) values are saved into the run when it starts; in multiplayer only the host's settings apply, for everyone, and the panel tells other players so. Defaults reproduce v1.2.0's enemy scaling, Gamble and Forge exactly; the Slot Machine (with its 0.5 grand prize) and Mastery are on by default. Runs from older versions keep playing with the defaults.
+The character-select screen has a settings panel with tabs for every feature. The host's (or solo player's) **gameplay** values are saved into the run when it starts; in multiplayer only the host's gameplay settings apply, for everyone, and the panel tells other players so. The **Multiplayer** tab and settings explicitly marked local-only remain independent on each PC. Defaults reproduce v1.2.0's enemy scaling, Gamble and Forge exactly; the Slot Machine (with its 0.5 grand prize) and Mastery are on by default. Runs from older versions keep playing with the defaults.
 
 | Tab | Settings |
 |---|---|
@@ -160,6 +160,7 @@ The character-select screen has a settings panel with tabs for every feature. Th
 | Forge | On/off, gold per Forge (0–300, default free) |
 | Slots | On/off, gold per spin (0–300, default 50), spins per Rest Site (1–10, default 3), spins per shop visit (0–10, default 3), the weight of each of the 12 results (0–100) and the grand prize (0–100 in steps of 0.5, default 0.5), with live odds; reel animation on/off (local only) |
 | Upgrades | Unlimited upgrades on/off (off restores vanilla caps and effects), max upgrade level (0 = no extra cap, up to 999); Mastery on/off and the level of each milestone (0–100, 0 = off) |
+| Multiplayer | Team Synergy sharing: Off, Team Cards, or Full Hand; show the combat panel; start it collapsed. All three choices are local to this PC |
 
 **Elite HP** and **Boss HP** are extra max HP in elite and boss fights, multiplied on top of Enemy HP and the loop bonus (100% = no extra; 150% Enemy HP with 130% Boss HP gives bosses 195%).
 
@@ -188,6 +189,9 @@ Linear scaling multiplies enemy stats by `1 + bonus × loop` (v1.2.0); exponenti
 | `mastery_cost_level_1`, `_2`, `_3` | 0–100 (5, 10, 20) |
 | `mastery_retain_level`, `mastery_remove_ethereal_level`, `mastery_innate_level`, `mastery_remove_exhaust_level` | 0–100 (3, 4, 7, 8) |
 | `mastery_energy_draw_level_1`, `_2` | 0–100 (5, 15) |
+| `team_synergy_sharing` | `off`, `team_cards`, or `full_hand` (`off`), local only; unknown values fail closed to `off` |
+| `team_synergy_panel_visible` | true/false (true), local only; does not change sharing |
+| `team_synergy_panel_collapsed` | true/false (false), local only |
 | `preset` | Written for reference only: the preset the values match, or `custom` |
 | `custom_backup` | Your own values, saved when you pick a preset |
 | `ping_lines` | List of strings, local only |
@@ -196,7 +200,7 @@ Out-of-range values are clamped.
 
 ### Difficulty presets
 
-A preset bar at the top of the settings panel (**Easy, Normal, Hard, Brutal, Nightmare, Custom**) sets every gameplay value and both loop bonuses in one click; hovering a button describes it. **Normal is exactly the defaults.** Anything a preset doesn't list below is the default (all features on, jackpot +6, grand prize 0.5). Loop rewards, the reel animation and ping lines are never changed.
+A preset bar at the top of the settings panel (**Easy, Normal, Hard, Brutal, Nightmare, Custom**) sets every gameplay value and both loop bonuses in one click; hovering a button describes it. **Normal is exactly the defaults.** Anything a preset doesn't list below is the default (all features on, jackpot +6, grand prize 0.5). Loop rewards, the reel animation, ping lines and all Team Synergy preferences are never changed.
 
 | | Easy | Normal | Hard | Brutal | Nightmare |
 |---|---|---|---|---|---|
@@ -233,6 +237,20 @@ By default, each completed loop grants Plague Spear and Plague Shield and increa
 - Enemy maximum HP, block, and healing by **+75% per loop**.
 
 Optional loop relics can be enabled or disabled. Scaling can be adjusted in **Endless Mode Config** on the character-select screen. In multiplayer, the host's settings are synchronized to everyone. The scaling range is 0–500% per loop.
+
+## Team Synergy card sharing
+
+The optional **Team Synergy** panel appears during multiplayer combat and shows read-only card information that teammates have chosen to share. Configure it under **Endless Mode Config → Multiplayer**. There are three local privacy modes:
+
+| Mode | Exactly what teammates can see |
+|---|---|
+| **Off** (default) | No card information. Selecting Off also clears information you previously shared in the current combat. |
+| **Team Cards** | Explicitly classified allied-effect and enemy-setup cards from your **hand, draw pile and discard pile**. Unclassified cards stay private. Entries identify their pile. |
+| **Full Hand** | Every card currently in your **hand**, including otherwise unclassified cards. Your draw and discard piles stay private. |
+
+Shared entries include the card title, upgrade level, current modified energy cost and effective upgraded description; Team Cards also labels Hand, Draw or Discard. Hover a row for its full description and category. The panel cannot play cards, choose targets, reorder piles, calculate actions or mutate combat state. It only receives bounded display text, not teammates' actual card objects.
+
+Sharing, panel visibility and the collapsed state are **per-machine preferences**, never host-controlled run settings. The host cannot reveal your cards. Hiding or collapsing the panel only changes what you see; it does **not** stop your own sharing—choose **Off** for that. Updates are sent only when the displayed information changes, and shared data is cleared on combat exit, disconnect, owner departure, run teardown or a combat-context change. Everyone still needs the same mod version.
 
 ## Multiplayer ping text
 
@@ -281,6 +299,8 @@ Release `1.3.7` is tested in the actual `v0.115.0` game, not only by compiling a
 - Map ping voice lines pass **13 checks**: all three recordings load with their real lengths (2.41, 3.05 and 1.88 s), one ping plays exactly one line, a repeat within 0.3 s plays nothing, SFX volume 0 plays nothing, the toggle off and the same sound outside map pings keep the game's sound, and the random pick uses all three. In multiplayer, one host ping played exactly one line on each peer.
 - The Regard rename passes **83 checks**: whole words only (Regenerate and {placeholders} untouched), the Regent's title reads "The Regard" while its id stays REGENT, every renamed entry keeps its markup, and switching the option off restores the original text.
 - The Casino passes **29 checks** (registered in every act's event pool and the console, all text present, price and odds math, availability). In multiplayer both players enter it, spin twice, gamble once and leave; both PCs log identical results for both players, at the host's price (8 gold from the host's 20-gold spin at 40%).
+- Team Synergy passes **26 focused checks** for fail-closed privacy defaults, the 68-card explicit registry, disclosure boundaries, effective upgraded display text, 32-bit upgrade levels, fingerprints, UTF-8 bounds, malformed data rejection, and packet round-trips. These are display-DTO and serialization tests, not proof by themselves of live multiplayer exchange.
+- Two real multiplayer clients also pass the Team Synergy exchange: both begin with empty Off state, the host's Team Cards and client's Full Hand publications arrive with independently matching fingerprints, local snapshots are not shown as teammates, and Off tombstones clear shared data without allowing stale-revision or old-combat packets to restore it. The gameplay/network run passes; screenshot-based visual inspection of the panel is not claimed in this validation pass.
 - Snapshot and packet/save round-trip checks are not represented as a full process restart, disk-reload, or multiplayer reconnect test.
 
 ## Source and license

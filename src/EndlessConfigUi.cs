@@ -93,10 +93,10 @@ internal static class EndlessConfigUi
 			panel.ResetSize();
 		}));
 
-		string note = Text("ENDLESS_MODE.config.note_all", "Chosen before the run. In multiplayer only the host's settings are used, for everyone.");
+		string note = Text("ENDLESS_MODE.config.note_all", "Choose gameplay settings before the run. In multiplayer only the host's gameplay settings apply; options marked local stay per-player.");
 		if (!canEdit)
 		{
-			note = Text("ENDLESS_MODE.config.note_client", "You are not the host: the host's settings will be used.");
+			note = Text("ENDLESS_MODE.config.note_client", "The host controls gameplay settings. Your local options, including Team Synergy in Multiplayer, remain editable.");
 		}
 
 		Label noteLabel = MakeLabel(note, 13, new Color(0.92f, 0.88f, 0.76f, 0.9f));
@@ -302,6 +302,39 @@ internal static class EndlessConfigUi
 			AddSlider(upgrades, label, value, 0, RunSettings.MaxMasteryLevel, 1, v => v == 0 ? "Off" : "at +" + v, canEdit && run.MasteryEnabled, help,
 				v => Save(r => set(r, v)));
 		}
+
+		VBoxContainer multiplayer = Page(Text("ENDLESS_MODE.config.tab_multiplayer", "Multiplayer"));
+		multiplayer.AddChild(MakeLabel(Text("ENDLESS_MODE.config.team_synergy.title", "Team Synergy card sharing"), 20, new Color(0.55f, 0.88f, 0.94f)));
+		Label localPrivacy = HelpLabel(Text("ENDLESS_MODE.config.team_synergy.local_help", "Local to you, including in a client's lobby. The host cannot reveal your cards. Off is the default; choosing a non-off mode shares only with teammates using the same mod version."));
+		multiplayer.AddChild(localPrivacy);
+		HBoxContainer sharingRow = new() { MouseFilter = Control.MouseFilterEnum.Pass };
+		sharingRow.AddThemeConstantOverride("separation", 12);
+		Label sharingLabel = MakeLabel(Text("ENDLESS_MODE.config.team_synergy.sharing_label", "Share with teammates"), 15, new Color(0.95f, 0.93f, 0.84f));
+		sharingLabel.CustomMinimumSize = new Vector2(190f, 30f);
+		sharingRow.AddChild(sharingLabel);
+		OptionButton sharingChoice = new() { FocusMode = Control.FocusModeEnum.All, CustomMinimumSize = new Vector2(220f, 32f) };
+		ApplyFont(sharingChoice);
+		foreach (TeamSynergySharingMode mode in new[] { TeamSynergySharingMode.Off, TeamSynergySharingMode.TeamCards, TeamSynergySharingMode.FullHand })
+		{
+			sharingChoice.AddItem(TeamSynergyConfig.Label(mode), (int)mode);
+		}
+		sharingChoice.Selected = (int)TeamSynergyConfig.Sharing;
+		sharingRow.AddChild(sharingChoice);
+		multiplayer.AddChild(sharingRow);
+		Label sharingHelp = HelpLabel(TeamSynergyConfig.Description(TeamSynergyConfig.Sharing));
+		multiplayer.AddChild(sharingHelp);
+		sharingChoice.ItemSelected += index =>
+		{
+			TeamSynergySharingMode mode = (TeamSynergySharingMode)index;
+			TeamSynergyConfig.SetSharing(mode);
+			sharingHelp.Text = TeamSynergyConfig.Description(mode);
+		};
+		AddToggle(multiplayer, "Show Team Synergy panel in combat", TeamSynergyConfig.PanelVisible, true,
+			"Shows the read-only teammate panel on this PC. Hiding the panel does not stop your own sharing; use Off for that.",
+			EndlessConfig.SetTeamSynergyPanelVisible);
+		AddToggle(multiplayer, "Start Team Synergy panel collapsed", TeamSynergyConfig.PanelCollapsed, true,
+			"Remembers whether the panel starts collapsed. You can also collapse or expand it during combat.",
+			EndlessConfig.SetTeamSynergyPanelCollapsed);
 
 		if (_tab >= pages.Count)
 		{

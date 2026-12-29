@@ -95,6 +95,11 @@ internal static class Patches
 			_failures++;
 		}
 
+		if (!TeamSynergyPatches.Install(_harmony!))
+		{
+			_failures++;
+		}
+
 		// Pre-run settings: without every piece, no snapshot is taken and every peer plays with the defaults.
 		RunSettingsSync.Ready = RunSettingsSync.Install(_harmony);
 		if (!RunSettingsSync.Ready)
@@ -357,5 +362,9 @@ internal static class Patches
 
 	// ---- Lifecycle ----------------------------------------------------------------------------------------------------
 
-	private static void OnRunLifecycle() => EndlessLoop.ResetForNewRun();
+	private static void OnRunLifecycle()
+	{
+		EndlessLoop.ResetForNewRun();
+		ModNetLifecycle.ResetForRunLifecycle();
+	}
 }

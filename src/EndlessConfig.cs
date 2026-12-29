@@ -329,6 +329,23 @@ internal sealed class EndlessConfig
 
 	public static void SetMapPingSounds(bool on) => Update(c => c.MapPingSoundsConfig = on);
 
+	// Team Synergy privacy and panel preferences are local to this machine. They must never be copied into RunSettings.
+	[JsonPropertyName("team_synergy_sharing")]
+	public string TeamSynergySharingConfig { get; set; } = "off";
+
+	[JsonPropertyName("team_synergy_panel_visible")]
+	public bool TeamSynergyPanelVisibleConfig { get; set; } = true;
+
+	[JsonPropertyName("team_synergy_panel_collapsed")]
+	public bool TeamSynergyPanelCollapsedConfig { get; set; }
+
+	public static string TeamSynergySharing => Current.TeamSynergySharingConfig;
+	public static bool TeamSynergyPanelVisible => Current.TeamSynergyPanelVisibleConfig;
+	public static bool TeamSynergyPanelCollapsed => Current.TeamSynergyPanelCollapsedConfig;
+	public static void SetTeamSynergySharing(string mode) => Update(c => c.TeamSynergySharingConfig = mode);
+	public static void SetTeamSynergyPanelVisible(bool visible) => Update(c => c.TeamSynergyPanelVisibleConfig = visible);
+	public static void SetTeamSynergyPanelCollapsed(bool collapsed) => Update(c => c.TeamSynergyPanelCollapsedConfig = collapsed);
+
 	/// <summary>Shows the Regent as "the Regard". Text only and local; never synchronized.</summary>
 	[JsonPropertyName("rename_regent")]
 	public bool RenameRegentConfig { get; set; } = true;
@@ -434,6 +451,7 @@ internal sealed class EndlessConfig
 		Preset = DifficultyPresets.Detect(ToRunSettings(), PlagueSpearPercent, PlagueShieldPercent).ToString().ToLowerInvariant();
 		List<string> lines = PingLinesConfig?.Where(line => !string.IsNullOrWhiteSpace(line)).ToList() ?? [];
 		PingLinesConfig = lines.Count > 0 ? lines : [.. DefaultPingLines];
+		TeamSynergySharingConfig = TeamSynergyConfig.Key(TeamSynergyConfig.Parse(TeamSynergySharingConfig));
 	}
 
 	private static string? GetPath()
@@ -474,7 +492,10 @@ internal sealed class EndlessConfig
 						|| !json.Contains("\"elite_hp_percent\"", StringComparison.Ordinal)
 						|| !json.Contains("\"map_ping_sounds\"", StringComparison.Ordinal)
 						|| !json.Contains("\"rename_regent\"", StringComparison.Ordinal)
-						|| !json.Contains("\"casino_enabled\"", StringComparison.Ordinal))
+						|| !json.Contains("\"casino_enabled\"", StringComparison.Ordinal)
+						|| !json.Contains("\"team_synergy_sharing\"", StringComparison.Ordinal)
+						|| !json.Contains("\"team_synergy_panel_visible\"", StringComparison.Ordinal)
+						|| !json.Contains("\"team_synergy_panel_collapsed\"", StringComparison.Ordinal))
 					{
 						Write(loaded);
 					}

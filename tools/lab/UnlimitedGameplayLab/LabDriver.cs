@@ -86,6 +86,7 @@ public static class LabDriver
 			Log.Info($"[UnlimitedGameplayLab] active (multiplayer {Role}) coreReady={ModEntry.CoreReady}");
 			harmony.Patch(AccessTools.Method(typeof(Creature), nameof(Creature.SetMaxHpInternal)), postfix: new HarmonyMethod(typeof(LabDriver), nameof(AfterSetMaxHp)));
 			harmony.Patch(AccessTools.Method(typeof(NSpeechBubbleVfx), nameof(NSpeechBubbleVfx.Create), [typeof(string), typeof(Creature), typeof(double), typeof(VfxColor)]), postfix: new HarmonyMethod(typeof(LabDriver), nameof(AfterPlayerSpeech)));
+			TeamSynergyUiCapture.Install(harmony);
 			MpDriver.Start(Role!);
 			return;
 		}
@@ -580,8 +581,9 @@ public static class LabDriver
 			bool settingsPassed = await RunSettingsStress.RunAll();
 			bool slotsPassed = await SlotMachineStress.RunAll();
 			bool masteryPassed = MasteryStress.RunAll() & MapPingStress.Run() & RenameStress.Run() & CasinoStress.Run();
+			bool synergyPassed = TeamSynergyStress.RunAll();
 			PerfBench.Run();
-			passed = waitingTextPassed && pingTextPassed && configTextPassed && forgeTextPassed && spinnerTextPassed && restSitePassed && gamblePassed && settingsPassed && slotsPassed && masteryPassed && ModEntry.UpgradesReady && ModEntry.CoreReady && ModEntry.ForgeReady && UpgradeStress.RunAll() && RelicForgeStress.RunAll();
+			passed = waitingTextPassed && pingTextPassed && configTextPassed && forgeTextPassed && spinnerTextPassed && restSitePassed && gamblePassed && settingsPassed && slotsPassed && masteryPassed && synergyPassed && ModEntry.UpgradesReady && ModEntry.CoreReady && ModEntry.ForgeReady && UpgradeStress.RunAll() && RelicForgeStress.RunAll();
 			if (!ModEntry.UpgradesReady || !ModEntry.CoreReady || !ModEntry.ForgeReady)
 			{
 				Log.Error($"[UnlimitedGameplayLab] LAB-FAIL mod initialization upgradesReady={ModEntry.UpgradesReady} coreReady={ModEntry.CoreReady} forgeReady={ModEntry.ForgeReady}");
