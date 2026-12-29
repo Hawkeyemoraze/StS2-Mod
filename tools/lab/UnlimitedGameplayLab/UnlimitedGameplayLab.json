@@ -1,0 +1,12 @@
+{
+  "id": "UnlimitedGameplayLab",
+  "name": "Unlimited Gameplay Lab (test driver)",
+  "author": "Unlimited Gameplay contributors",
+  "description": "Temporary test-only driver. Does nothing unless ENDLESS_LAB=1.",
+  "version": "1.0.0",
+  "min_game_version": "0.115.0",
+  "has_pck": false,
+  "has_dll": true,
+  "affects_gameplay": false,
+  "dependencies": [{"id": "UnlimitedGameplay", "min_version": "1.0.0"}]
+}

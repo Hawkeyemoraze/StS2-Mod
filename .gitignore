@@ -1,0 +1,43 @@
+# Local SDK and package caches
+.dotnet/
+.dotnet-home/
+.nuget/
+
+# Game DLLs and decompiled proprietary references
+reference/
+
+# Build products and packaging output
+bin/
+obj/
+dist/
+*.log
+
+# Test profiles, captured runs, and temporary output
+lab-results/
+artifacts/
+TestResults/
+
+# Historical local copies and vendored tool packages
+backups/
+tools/ilspycmd/
+tools/ilspycmd.nupkg
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Crash dumps and temporary files
+*.dmp
+*.tmp
+*.temp
+~$*
+
+# Local only: raw voice recordings and relic icons of unclear origin (builds work without them)
+*.m4a
+assets/images/relics/*.png

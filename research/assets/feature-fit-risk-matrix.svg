@@ -1,0 +1,125 @@
+<svg width="1500" height="930" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 1500 930">
+<rect width="1500" height="930" x="0" y="0" fill="#F7F5F0"></rect>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" y="6" transform="translate(931.76 898)" fill="#747B85">Scores reflect evidence strength, Unlimited Gameplay fit, duplication, and synchronization exposure.</text>
+<path d="M85 848.5L1315 848.5" fill="none" pointer-events="visible" stroke="#DDD9D0" stroke-dasharray="4,2" class="zr0-cls-0"></path>
+<path d="M85 707.5L1315 707.5" fill="none" pointer-events="visible" stroke="#DDD9D0" stroke-dasharray="4,2" class="zr0-cls-0"></path>
+<path d="M85 567.5L1315 567.5" fill="none" pointer-events="visible" stroke="#DDD9D0" stroke-dasharray="4,2" class="zr0-cls-0"></path>
+<path d="M85 426.5L1315 426.5" fill="none" pointer-events="visible" stroke="#DDD9D0" stroke-dasharray="4,2" class="zr0-cls-0"></path>
+<path d="M85 285.5L1315 285.5" fill="none" pointer-events="visible" stroke="#DDD9D0" stroke-dasharray="4,2" class="zr0-cls-0"></path>
+<path d="M85 145.5L1315 145.5" fill="none" pointer-events="visible" stroke="#DDD9D0" stroke-dasharray="4,2" class="zr0-cls-0"></path>
+<path d="M85.5 145L85.5 848" fill="none" pointer-events="visible" stroke="#DDD9D0" stroke-dasharray="4,2" class="zr0-cls-0"></path>
+<path d="M331.5 145L331.5 848" fill="none" pointer-events="visible" stroke="#DDD9D0" stroke-dasharray="4,2" class="zr0-cls-0"></path>
+<path d="M577.5 145L577.5 848" fill="none" pointer-events="visible" stroke="#DDD9D0" stroke-dasharray="4,2" class="zr0-cls-0"></path>
+<path d="M823.5 145L823.5 848" fill="none" pointer-events="visible" stroke="#DDD9D0" stroke-dasharray="4,2" class="zr0-cls-0"></path>
+<path d="M1069.5 145L1069.5 848" fill="none" pointer-events="visible" stroke="#DDD9D0" stroke-dasharray="4,2" class="zr0-cls-0"></path>
+<path d="M1315.5 145L1315.5 848" fill="none" pointer-events="visible" stroke="#DDD9D0" stroke-dasharray="4,2" class="zr0-cls-0"></path>
+<path d="M85.5 848L85.5 145" fill="none" pointer-events="visible" stroke="#9AA1AA" stroke-linecap="round" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:14px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="-7" transform="matrix(0,-1,1,0,33,496.5)" fill="#343B46">Fit and likely value for long modded runs (1–5)</text>
+<path d="M85 848.5L1315 848.5" fill="none" pointer-events="visible" stroke="#9AA1AA" stroke-linecap="round" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:14px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="7" transform="translate(700 895)" fill="#343B46">Multiplayer implementation risk (1 = low, 5 = very high)</text>
+<path d="M85 848.5L80 848.5" fill="none" pointer-events="visible" stroke="#9AA1AA" class="zr0-cls-0"></path>
+<path d="M85 707.5L80 707.5" fill="none" pointer-events="visible" stroke="#9AA1AA" class="zr0-cls-0"></path>
+<path d="M85 567.5L80 567.5" fill="none" pointer-events="visible" stroke="#9AA1AA" class="zr0-cls-0"></path>
+<path d="M85 426.5L80 426.5" fill="none" pointer-events="visible" stroke="#9AA1AA" class="zr0-cls-0"></path>
+<path d="M85 285.5L80 285.5" fill="none" pointer-events="visible" stroke="#9AA1AA" class="zr0-cls-0"></path>
+<path d="M85 145.5L80 145.5" fill="none" pointer-events="visible" stroke="#9AA1AA" class="zr0-cls-0"></path>
+<path d="M85.5 848L85.5 853" fill="none" pointer-events="visible" stroke="#9AA1AA" class="zr0-cls-0"></path>
+<path d="M331.5 848L331.5 853" fill="none" pointer-events="visible" stroke="#9AA1AA" class="zr0-cls-0"></path>
+<path d="M577.5 848L577.5 853" fill="none" pointer-events="visible" stroke="#9AA1AA" class="zr0-cls-0"></path>
+<path d="M823.5 848L823.5 853" fill="none" pointer-events="visible" stroke="#9AA1AA" class="zr0-cls-0"></path>
+<path d="M1069.5 848L1069.5 853" fill="none" pointer-events="visible" stroke="#9AA1AA" class="zr0-cls-0"></path>
+<path d="M1315.5 848L1315.5 853" fill="none" pointer-events="visible" stroke="#9AA1AA" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:Microsoft YaHei;" transform="translate(77 848)" fill="#4B5360">0.5</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:Microsoft YaHei;" transform="translate(77 707.4)" fill="#4B5360">1.5</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:Microsoft YaHei;" transform="translate(77 566.8)" fill="#4B5360">2.5</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:Microsoft YaHei;" transform="translate(77 426.2)" fill="#4B5360">3.5</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:Microsoft YaHei;" transform="translate(77 285.6)" fill="#4B5360">4.5</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:Microsoft YaHei;" transform="translate(77 145)" fill="#4B5360">5.5</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Microsoft YaHei;" y="6.5" transform="translate(85 856)" fill="#4B5360">0.5</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Microsoft YaHei;" y="6.5" transform="translate(331 856)" fill="#4B5360">1.5</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Microsoft YaHei;" y="6.5" transform="translate(577 856)" fill="#4B5360">2.5</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Microsoft YaHei;" y="6.5" transform="translate(823 856)" fill="#4B5360">3.5</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Microsoft YaHei;" y="6.5" transform="translate(1069 856)" fill="#4B5360">4.5</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Microsoft YaHei;" y="6.5" transform="translate(1315 856)" fill="#4B5360">5.5</text>
+<polygon points="85 145 577 145 577 426.2 85 426.2" fill="rgb(42,157,143)" fill-opacity="0.07" stroke="#2A9D8F" stroke-width="0" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" ecmeta_silent="true" class="zr0-cls-0"></polygon>
+<path d="M1 0A1 1 0 1 1 1 -0.01" transform="matrix(12.5,0,0,12.5,208,215.3)" fill="#2A9D8F" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="0.16" stroke-opacity="0.8" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.01" transform="matrix(12.5,0,0,12.5,454,215.3)" fill="#2A9D8F" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="0.16" stroke-opacity="0.8" ecmeta_series_index="0" ecmeta_data_index="1" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.01" transform="matrix(12.5,0,0,12.5,454,355.9)" fill="#2A9D8F" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="0.16" stroke-opacity="0.8" ecmeta_series_index="0" ecmeta_data_index="2" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.01" transform="matrix(12.5,0,0,12.5,454,496.5)" fill="#2A9D8F" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="0.16" stroke-opacity="0.8" ecmeta_series_index="0" ecmeta_data_index="3" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.01" transform="matrix(12.5,0,0,12.5,946,215.3)" fill="#E9A23B" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="0.16" stroke-opacity="0.8" ecmeta_series_index="1" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.01" transform="matrix(12.5,0,0,12.5,946,355.9)" fill="#E9A23B" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="0.16" stroke-opacity="0.8" ecmeta_series_index="1" ecmeta_data_index="1" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.01" transform="matrix(12.5,0,0,12.5,208,496.5)" fill="#E9A23B" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="0.16" stroke-opacity="0.8" ecmeta_series_index="1" ecmeta_data_index="2" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.01" transform="matrix(12.5,0,0,12.5,454,637.1)" fill="#E9A23B" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="0.16" stroke-opacity="0.8" ecmeta_series_index="1" ecmeta_data_index="3" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.01" transform="matrix(12.5,0,0,12.5,1192,496.5)" fill="#D65F5F" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="0.16" stroke-opacity="0.8" ecmeta_series_index="2" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr0-cls-3"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.01" transform="matrix(12.5,0,0,12.5,946,637.1)" fill="#D65F5F" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="0.16" stroke-opacity="0.8" ecmeta_series_index="2" ecmeta_data_index="1" ecmeta_ssr_type="chart" class="zr0-cls-3"></path>
+<path d="M0 -16l95 0l0 32l-95 0Z" transform="translate(231.5 215.3)" fill="none" pointer-events="visible" class="zr0-cls-4"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="-8" transform="translate(231.5 215.3)" fill="#252A34" fill-opacity="0.8">Endless inventory</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="8" transform="translate(231.5 215.3)" fill="#252A34" fill-opacity="0.8">&amp; Forge browser</text>
+<path d="M0 -16l98.4 0l0 32l-98.4 0Z" transform="translate(477.5 215.3)" fill="none" pointer-events="visible" class="zr0-cls-4"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="-8" transform="translate(477.5 215.3)" fill="#252A34" fill-opacity="0.8">Endless run report</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="8" transform="translate(477.5 215.3)" fill="#252A34" fill-opacity="0.8">&amp; Forge analytics</text>
+<path d="M0 -16l75 0l0 32l-75 0Z" transform="translate(477.5 355.9)" fill="none" pointer-events="visible" class="zr0-cls-4"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="-8" transform="translate(477.5 355.9)" fill="#252A34" fill-opacity="0.8">Opt-in team</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="8" transform="translate(477.5 355.9)" fill="#252A34" fill-opacity="0.8">synergy panel</text>
+<path d="M0 -16l85.7 0l0 32l-85.7 0Z" transform="translate(477.5 496.5)" fill="none" pointer-events="visible" class="zr0-cls-4"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="-8" transform="translate(477.5 496.5)" fill="#252A34" fill-opacity="0.8">Endless combat</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="8" transform="translate(477.5 496.5)" fill="#252A34" fill-opacity="0.8">math previews</text>
+<path d="M-103.8 -16l103.8 0l0 32l-103.8 0Z" transform="translate(922.5 215.3)" fill="none" pointer-events="visible" class="zr0-cls-4"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="-8" transform="translate(922.5 215.3)" fill="#252A34" fill-opacity="0.8">Loop modifiers</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="8" transform="translate(922.5 215.3)" fill="#252A34" fill-opacity="0.8">&amp; Forge challenges</text>
+<path d="M-88.2 -16l88.2 0l0 32l-88.2 0Z" transform="translate(922.5 355.9)" fill="none" pointer-events="visible" class="zr0-cls-4"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="-8" transform="translate(922.5 355.9)" fill="#252A34" fill-opacity="0.8">Co-op card, relic</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="8" transform="translate(922.5 355.9)" fill="#252A34" fill-opacity="0.8">&amp; gold trading</text>
+<path d="M0 -16l65.6 0l0 32l-65.6 0Z" transform="translate(231.5 496.5)" fill="none" pointer-events="visible" class="zr0-cls-4"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" y="-8" transform="translate(231.5 496.5)" fill="#252A34" fill-opacity="0.8">Accessibility</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="8" transform="translate(231.5 496.5)" fill="#252A34" fill-opacity="0.8">map options</text>
+<path d="M0 -16l84.4 0l0 32l-84.4 0Z" transform="translate(477.5 637.1)" fill="none" pointer-events="visible" class="zr0-cls-4"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="-8" transform="translate(477.5 637.1)" fill="#252A34" fill-opacity="0.8">Local animation</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="8" transform="translate(477.5 637.1)" fill="#252A34" fill-opacity="0.8">speed controls</text>
+<path d="M-58.1 -16l58.1 0l0 32l-58.1 0Z" transform="translate(1168.5 496.5)" fill="none" pointer-events="visible" class="zr0-cls-4"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" y="-8" transform="translate(1168.5 496.5)" fill="#252A34" fill-opacity="0.8">Multiplayer</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="8" transform="translate(1168.5 496.5)" fill="#252A34" fill-opacity="0.8">save slots</text>
+<path d="M-91.6 -16l91.6 0l0 32l-91.6 0Z" transform="translate(922.5 637.1)" fill="none" pointer-events="visible" class="zr0-cls-4"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" y="-8" transform="translate(922.5 637.1)" fill="#252A34" fill-opacity="0.8">Mid-combat</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:Microsoft YaHei;font-weight:600;" xml:space="preserve" y="8" transform="translate(922.5 637.1)" fill="#252A34" fill-opacity="0.8">teammate revival</text>
+<path d="M-5 -5l446.5 0l0 27l-446.5 0Z" transform="translate(41 97)" fill="rgb(0,0,0)" fill-opacity="0" stroke="#ccc" stroke-width="0" class="zr0-cls-0"></path>
+<path d="M15 7.5A7.5 7.5 0 1 1 15 6.8A7.5 7.5 0 0 1 15 7.5" transform="translate(42 98)" fill="#2A9D8F" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.8" stroke-linecap="butt" stroke-miterlimit="10" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="legend" ecmeta_silent="true" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:Microsoft YaHei;" xml:space="preserve" x="20" y="7.5" transform="translate(42 98)" fill="#3E4652">Core candidates</text>
+<path d="M-1 -1l116 0l0 17l-116 0Z" transform="translate(42 98)" fill="none" pointer-events="visible" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="legend" class="zr0-cls-5"></path>
+<path d="M15 7.5A7.5 7.5 0 1 1 15 6.8A7.5 7.5 0 0 1 15 7.5" transform="translate(168.03 98)" fill="#E9A23B" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.8" stroke-linecap="butt" stroke-miterlimit="10" ecmeta_series_index="1" ecmeta_data_index="1" ecmeta_ssr_type="legend" ecmeta_silent="true" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:Microsoft YaHei;" xml:space="preserve" x="20" y="7.5" transform="translate(168.03 98)" fill="#3E4652">Experimental / optional</text>
+<path d="M-1 -1l153.7 0l0 17l-153.7 0Z" transform="translate(168.03 98)" fill="none" pointer-events="visible" ecmeta_series_index="1" ecmeta_data_index="1" ecmeta_ssr_type="legend" class="zr0-cls-5"></path>
+<path d="M15 7.5A7.5 7.5 0 1 1 15 6.8A7.5 7.5 0 0 1 15 7.5" transform="translate(331.76 98)" fill="#D65F5F" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.8" stroke-linecap="butt" stroke-miterlimit="10" ecmeta_series_index="2" ecmeta_data_index="2" ecmeta_ssr_type="legend" ecmeta_silent="true" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:Microsoft YaHei;" xml:space="preserve" x="20" y="7.5" transform="translate(331.76 98)" fill="#3E4652">Keep separate / defer</text>
+<path d="M-1 -1l146.7 0l0 17l-146.7 0Z" transform="translate(331.76 98)" fill="none" pointer-events="visible" ecmeta_series_index="2" ecmeta_data_index="2" ecmeta_ssr_type="legend" class="zr0-cls-5"></path>
+<path d="M-5 -5l586.3 0l0 59l-586.2 0Z" transform="translate(39 27)" fill="rgb(0,0,0)" fill-opacity="0" stroke="#ccc" stroke-width="0" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:25px;font-family:Microsoft YaHei;font-weight:700;" xml:space="preserve" y="12.5" transform="translate(39 27)" fill="#252A34">Unlimited Gameplay: Feature Fit vs Multiplayer Risk</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:14px;font-family:Microsoft YaHei;" xml:space="preserve" y="42" transform="translate(39 27)" fill="#69707D">Editorial scores, not community votes • Higher fit and lower risk are preferable</text>
+<style ><![CDATA[
+.zr0-cls-0:hover {
+pointer-events:none;
+}
+.zr0-cls-1:hover {
+cursor:pointer;
+fill:rgba(46,172,157,1);
+}
+.zr0-cls-2:hover {
+cursor:pointer;
+fill:rgba(255,178,64,1);
+}
+.zr0-cls-3:hover {
+cursor:pointer;
+fill:rgba(235,104,104,1);
+}
+.zr0-cls-4:hover {
+cursor:pointer;
+}
+.zr0-cls-5:hover {
+cursor:pointer;
+fill:rgba(0,0,0,0);
+}
+
+]]>
+
+</style>
+</svg>

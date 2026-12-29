@@ -1,0 +1,4 @@
+{
+  "SPINNER.description": "{IfUpgraded:show:[gold]Channel[/gold] 1 [gold]Glass[/gold].\n|}At the start of your turn, [gold]Channel[/gold] {SpinnerPower:diff()} [gold]Glass[/gold].",
+  "UNLIMITED_MASTERY.title": "Mastery"
+}

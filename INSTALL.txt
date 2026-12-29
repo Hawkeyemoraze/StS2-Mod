@@ -1,0 +1,52 @@
+UNLIMITED GAMEPLAY 1.3.7 — INSTALLATION
+
+Target: Slay the Spire 2 public beta v0.115.0
+
+WHERE TO PUT THE MOD
+====================
+Put the UnlimitedGameplay folder inside the game's Steam installation folder,
+in a subfolder named "mods". DO NOT put it in AppData.
+
+Usual Windows location:
+
+C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2\mods\UnlimitedGameplay
+
+If your Steam library is elsewhere, right-click Slay the Spire 2 in Steam and choose:
+Manage > Browse local files
+Then open or create the "mods" folder there.
+
+The final layout must be:
+
+Slay the Spire 2\
+  SlayTheSpire2.exe
+  mods\
+    UnlimitedGameplay\
+      UnlimitedGameplay.dll
+      UnlimitedGameplay.json
+      UnlimitedGameplay.pck
+
+DO NOT place the files directly in AppData or in SlayTheSpire2's save folder.
+Create the "mods" folder if it does not already exist.
+
+ENABLE IT
+=========
+1. Close the game before copying the files.
+2. Copy the whole UnlimitedGameplay folder into the game's mods folder.
+3. Start the game on the public beta.
+4. Open Mods, enable Unlimited Gameplay, and accept mod loading.
+
+MULTIPLAYER
+===========
+Every player must install and enable the same mod version on a compatible
+public-beta build. One player having the mod is not enough.
+
+The ZIP can also be shared directly. This package is suitable for Steam
+Workshop distribution, but it has not been published automatically.
+
+FORGE RELICS
+============
+At a Rest Site, choose Forge Relic, then choose one eligible relic. Its current
+and next upgrade effects are shown in the description. Each relic has a finite,
+tailored path; unsupported and one-shot relics are not offered.
+
+Read README.md for usage, settings, compatibility, and validation details.

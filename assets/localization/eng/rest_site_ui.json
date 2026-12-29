@@ -1,0 +1,14 @@
+{
+  "OPTION_FORGE.name": "Forge Relic",
+  "OPTION_FORGE.description": "Upgrade one eligible relic using its tailored Forge path.",
+  "OPTION_FORGE.descriptionDisabled": "You have no relics with an available Forge upgrade.",
+  "OPTION_FORGE.descriptionCost": "Pay {Cost} gold to upgrade one eligible relic using its tailored Forge path.",
+  "OPTION_FORGE.descriptionCostDisabled": "Costs {Cost} gold. You need the gold and a relic with an available Forge upgrade.",
+  "OPTION_GAMBLE.name": "Gamble Upgrade",
+  "OPTION_GAMBLE.description": "Risk one card for several upgrades at once.\n{Plus2}%: +2 upgrades. {Plus3}%: +3. {Plus4}%: +4. {Jackpot}%: Jackpot, +{JackpotSize}.\n{Lose}%: the card loses all its upgrades. {Destroy}%: the card is destroyed.",
+  "OPTION_GAMBLE.descriptionDisabled": "You have no cards that can be upgraded.",
+  "OPTION_GAMBLE.prompt": "Choose a card to gamble on",
+  "OPTION_SLOTS.name": "Slot Machine",
+  "OPTION_SLOTS.description": "Pay {Cost} gold to pull the lever. {Spins} of {MaxSpins} spins left. Spinning doesn't use your rest.\n{Good}%: Neow smiles (gold, relics, potions, rare cards, upgrades, healing; {Jackpot}% jackpot).\n{Bad}%: the Spire takes its toll (HP, gold or a curse).",
+  "OPTION_SLOTS.descriptionDisabled": "The machine falls silent. Spins cost {Cost} gold, {MaxSpins} per rest site; {Spins} left."
+}
