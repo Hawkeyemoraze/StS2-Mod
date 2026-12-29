@@ -3,7 +3,7 @@
   "name": "Unlimited Gameplay",
   "author": "Unlimited Gameplay contributors; Natsuki, bn4t, and sts-endless contributors",
   "description": "Repeatable card upgrades, tailored relic Forge paths, and synchronized endless runs. Every multiplayer player must install the same version.",
-  "version": "1.3.7",
+  "version": "1.3.8",
   "min_game_version": "0.115.0",
   "has_pck": true,
   "has_dll": true,

@@ -3,7 +3,7 @@
 Unlimited Gameplay adds repeatable card upgrades, tailored relic Forge paths, and optional, synchronized endless runs after Act 3.
 
 **Target game version:** Slay the Spire 2 public beta `v0.115.0`  
-**Mod version:** `1.3.7`
+**Mod version:** `1.3.8`
 
 ## Install
 
@@ -220,6 +220,12 @@ The highlighted button is whichever preset your current values match exactly; ch
 
 If the game build doesn't match the one this release targets (`v0.115.0`), a warning pops up on the main menu once per launch. The mod still loads, but crashes or multiplayer desyncs become likely until a matching build is used.
 
+## Automatic updates
+
+From version 1.3.8, the mod checks GitHub for a new release each time the game starts. It downloads the update in the background, says so on the main menu, and installs it when you close the game. Players still on 1.3.7 or older need to install this version by hand once.
+
+To turn this off, set `auto_update` to `false` in `config.json`. In multiplayer, everyone still needs the same mod version, so restart the game together after an update.
+
 ## Continue after Act 3
 
 At the Architect, choose **Enter Endless Mode** instead of **Proceed**. The run returns to Act 1 with its deck, relics, and progress intact.
@@ -262,6 +268,8 @@ In multiplayer, double-clicking the map point you already voted for pings it for
 - Back up important saves before using gameplay mods. Keep the mod enabled when resuming a run created with it.
 
 ## Validation
+
+Version 1.3.8 adds automatic updates and changes no gameplay. In the actual `v0.115.0` game, a test build downloaded an update from a local server, installed it on quit, and loaded it at the next launch. It also recovered from being killed after the download and from having no connection. The results below are from 1.3.7.
 
 Release `1.3.7` is tested in the actual `v0.115.0` game, not only by compiling against its assemblies:
 
