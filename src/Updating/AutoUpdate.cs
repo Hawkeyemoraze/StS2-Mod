@@ -99,10 +99,10 @@ internal static class AutoUpdate
 				return;
 			}
 
-			string body = $"Version [gold]{_ready}[/gold] is downloaded. Close the game to install it, then start it again.\n\n" +
+			string body = $"Unlimited Gameplay [gold]{_ready}[/gold] is downloaded. Close the game to install it, then start it again.\n\n" +
 				"In multiplayer, every player needs the same mod version.";
 			_ready = null;
-			if (NErrorPopup.Create("Unlimited Gameplay: update ready", body, showReportBugButton: false) is { } popup
+			if (NErrorPopup.Create("Mod update ready", body, showReportBugButton: false) is { } popup
 				&& NModalContainer.Instance is { } modals)
 			{
 				modals.Add(popup);
