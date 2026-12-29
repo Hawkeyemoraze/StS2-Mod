@@ -1,10 +1,10 @@
 using System.Diagnostics;
-using System.Net.Http;
 using System.Reflection;
 using Godot;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Runs;
+using HttpClient = System.Net.Http.HttpClient;
 
 namespace UnlimitedGameplay.Updating;
 
@@ -32,16 +32,17 @@ internal static class AutoUpdate
 			}
 
 			Assembly mod = typeof(ModEntry).Assembly;
-			if (string.IsNullOrEmpty(mod.Location))
+			// Steam manages Workshop copies itself.
+			if (string.IsNullOrEmpty(mod.Location) || mod.Location.Replace('\\', '/').Contains("/workshop/content/", StringComparison.OrdinalIgnoreCase))
 			{
-				Log.Warn($"[{ModInfo.Id}] Auto-update is off: the mod's folder is unknown.");
+				Log.Warn($"[{ModInfo.Id}] Auto-update is off: not running from the game's mods folder ('{mod.Location}').");
 				return;
 			}
 
 			string staging = Path.Combine(ProjectSettings.GlobalizePath("user://"), ModInfo.Id, "update");
-			HttpClient http = new() { Timeout = TimeSpan.FromMinutes(5) };
+			_ = Version.TryParse(VersionCheck.RunningVersion?.Trim().TrimStart('v', 'V').Split('-')[0], out Version? game);
 			_updater = new ModUpdater(LatestReleaseUrl, Path.GetDirectoryName(mod.Location)!, staging,
-				Path.GetFileName(mod.Location), mod.GetName().Version!, http);
+				Path.GetFileName(mod.Location), mod.GetName().Version!, game, new HttpClient());
 			_updater.CleanUp();
 
 			// Whichever comes first; Godot does not guarantee that .NET's ProcessExit is raised.

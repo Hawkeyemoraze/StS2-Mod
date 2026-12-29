@@ -4,8 +4,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Threading;
@@ -28,6 +31,7 @@ public sealed class ModUpdater
 {
     private const string OldSuffix = ".ug-old";
     private const string NewSuffix = ".ug-new";
+    private static readonly TimeSpan CheckTimeout = TimeSpan.FromSeconds(20);
     private const long MaxDownloadBytes = 200L * 1024 * 1024;
 
     private readonly string _latestReleaseUrl;
@@ -35,7 +39,11 @@ public sealed class ModUpdater
     private readonly string _stagingDir;
     private readonly string _mainFile;
     private readonly Version _current;
+    private readonly Version? _game;
     private readonly HttpClient _http;
+
+    /// <summary>Limits the whole download. HttpClient.Timeout stops counting once the headers arrive.</summary>
+    internal TimeSpan DownloadTimeout { get; init; } = TimeSpan.FromMinutes(10);
 
     private string ZipPath => Path.Combine(_stagingDir, "update.zip");
     private string PendingPath => Path.Combine(_stagingDir, "pending.json");
@@ -43,15 +51,17 @@ public sealed class ModUpdater
     private sealed record Pending(string Version, string Sha256);
 
     /// <param name="stagingDir">Must be outside the mods folder, which the game scans.</param>
-    /// <param name="mainFile">File that marks the mod's root inside the zip, e.g. UnlimitedGameplay.dll.</param>
+    /// <param name="mainFile">The mod's DLL. Its folder in the zip is the mod's root; the manifest beside it has the same name.</param>
+    /// <param name="game">The running game version, or null if unknown.</param>
     public ModUpdater(string latestReleaseUrl, string modDir, string stagingDir, string mainFile,
-        Version current, HttpClient http)
+        Version current, Version? game, HttpClient http)
     {
         _latestReleaseUrl = latestReleaseUrl;
         _modDir = Path.GetFullPath(modDir);
         _stagingDir = Path.GetFullPath(stagingDir);
         _mainFile = mainFile;
         _current = Normalize(current);
+        _game = game is null ? null : Normalize(game);
         _http = http;
     }
 
@@ -70,18 +80,19 @@ public sealed class ModUpdater
     {
         try
         {
-            using var response = await SendAsync(_latestReleaseUrl, "application/vnd.github+json", ct);
-            using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
+            using var json = JsonDocument.Parse(await GetReleaseAsync(ct));
             var release = json.RootElement;
 
             var tag = release.GetProperty("tag_name").GetString() ?? "";
             if (!Version.TryParse(tag.TrimStart('v', 'V'), out var parsed))
                 return Fail($"Release tag '{tag}' is not a version.");
             var latest = Normalize(parsed);
-            if (latest <= _current) return new UpdateResult(UpdateStatus.UpToDate, latest);
-
-            if (ReadPending() is { } pending && Version.Parse(pending.Version) == latest && ZipMatches(pending))
-                return new UpdateResult(UpdateStatus.Ready, latest);
+            if (latest <= _current)
+            {
+                // Also drops a downloaded release that has since been withdrawn.
+                ClearStaging();
+                return new UpdateResult(UpdateStatus.UpToDate, latest);
+            }
 
             var zips = release.GetProperty("assets").EnumerateArray()
                 .Where(a => a.GetProperty("name").GetString()!.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
@@ -92,18 +103,20 @@ public sealed class ModUpdater
             var digest = zips[0].TryGetProperty("digest", out var d) ? d.GetString() : null;
             if (digest is null || !digest.StartsWith(prefix)) return Fail($"Release {tag} has no SHA-256 digest.");
 
+            var next = new Pending(latest.ToString(), digest[prefix.Length..].ToLowerInvariant());
+            if (next == ReadPending() && ZipMatches(next)) return new UpdateResult(UpdateStatus.Ready, latest);
+
             Directory.CreateDirectory(_stagingDir);
-            TryDelete(PendingPath);
+            ClearStaging();
             var part = ZipPath + ".part";
             await DownloadAsync(zips[0].GetProperty("url").GetString()!, part, ct);
 
-            var next = new Pending(latest.ToString(), digest[prefix.Length..]);
             if (!HashMatches(part, next.Sha256))
             {
                 TryDelete(part);
                 return Fail("The download did not match its checksum.");
             }
-            using (var zip = ZipFile.OpenRead(part)) PlanFiles(zip);
+            using (var zip = ZipFile.OpenRead(part)) CheckContents(PlanFiles(zip), latest);
 
             File.Move(part, ZipPath, overwrite: true);
             // Written last: its presence means the zip is complete and verified.
@@ -188,7 +201,53 @@ public sealed class ModUpdater
                 throw new InvalidDataException($"The zip has a file outside the mod folder: {name}");
             files.Add((entry, target));
         }
-        return files;
+        // The DLL goes last: it carries the version, so an install killed halfway still counts as the old
+        // version and is repeated on the next exit.
+        return files.OrderBy(f => f.Item1 == mains[0]).ToList();
+    }
+
+    private void CheckContents(List<(ZipArchiveEntry Entry, string Target)> files, Version expected)
+    {
+        var manifestName = Path.ChangeExtension(_mainFile, ".json");
+        var manifest = files.FirstOrDefault(f => f.Target == Path.Combine(_modDir, manifestName)).Entry
+            ?? throw new InvalidDataException($"The zip has no {manifestName}.");
+        using var json = JsonDocument.Parse(ReadAll(manifest));
+
+        // A release whose DLL reports an older version than its tag would be installed again on every launch.
+        var manifestVersion = Normalize(Version.Parse(json.RootElement.GetProperty("version").GetString()!));
+        using var pe = new PEReader(new MemoryStream(ReadAll(files[^1].Entry)));
+        var dllVersion = Normalize(pe.GetMetadataReader().GetAssemblyDefinition().Version);
+        if (manifestVersion != expected || dllVersion != expected)
+            throw new InvalidDataException($"Release {expected} contains manifest {manifestVersion} and DLL {dllVersion}.");
+
+        if (_game is not null && json.RootElement.TryGetProperty("min_game_version", out var min)
+            && Normalize(Version.Parse(min.GetString()!)) > _game)
+            throw new InvalidDataException($"Version {expected} needs game version {min.GetString()}; this is {_game}.");
+    }
+
+    private static byte[] ReadAll(ZipArchiveEntry entry)
+    {
+        using var stream = entry.Open();
+        using var copy = new MemoryStream();
+        stream.CopyTo(copy);
+        return copy.ToArray();
+    }
+
+    private async Task<string> GetReleaseAsync(CancellationToken ct)
+    {
+        using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        limit.CancelAfter(CheckTimeout);
+        try
+        {
+            using var response = await SendAsync(_latestReleaseUrl, "application/vnd.github+json", limit.Token);
+            return await response.Content.ReadAsStringAsync(limit.Token);
+        }
+        catch (HttpRequestException e) when (e.StatusCode == HttpStatusCode.NotFound)
+        {
+            // No published release at all, so a downloaded one was withdrawn.
+            ClearStaging();
+            throw;
+        }
     }
 
     private async Task<HttpResponseMessage> SendAsync(string url, string accept, CancellationToken ct)
@@ -199,11 +258,14 @@ public sealed class ModUpdater
         var response = await _http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
         if (response.IsSuccessStatusCode) return response;
         response.Dispose();
-        throw new HttpRequestException($"GitHub answered {(int)response.StatusCode}.");
+        throw new HttpRequestException($"GitHub answered {(int)response.StatusCode}.", null, response.StatusCode);
     }
 
-    private async Task DownloadAsync(string url, string path, CancellationToken ct)
+    private async Task DownloadAsync(string url, string path, CancellationToken outer)
     {
+        using var limit = CancellationTokenSource.CreateLinkedTokenSource(outer);
+        limit.CancelAfter(DownloadTimeout);
+        var ct = limit.Token;
         using var response = await SendAsync(url, "application/octet-stream", ct);
         await using var source = await response.Content.ReadAsStreamAsync(ct);
         await using var file = File.Create(path);
